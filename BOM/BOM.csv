@@ -1,0 +1,8 @@
+Part,Description,Quantity,Manufacturer,Part Number,Datasheet,Price (EGP),Total Price (EGP)
+Arduino Uno,Arduino Uno Rev3,1,Arduino,A000066,https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf,420,420
+Arduino Uno cable,usb type A to usb type B,1,Arduino,,,30,30
+LED,10mm,1,,,,3.5,3.5
+Breadboard,830 pin,1,,,,35,35
+Push button,4 pin,1,,,,0.75,0.75
+Jumper wires,male to male,4,,,,0.75,3
+Resistor,220 ohm,2,,,,1.75,3.5

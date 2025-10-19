@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.3 on win32)" generated="2025-10-19T16:18:42.069484" rpa="false" schemaversion="5">
+<suite id="s1" name="Project Test" source="C:\Users\HP\Desktop\embedded project\Robot test\code\Project_Test.robot">
+<test id="s1-t1" name="Test 1 - LED Turn On" line="19">
+<kw name="Open Serial Port" owner="SerialComm" type="SETUP">
+<msg time="2025-10-19T16:18:42.123055" level="INFO">Opened serial port COM9 at 9600 baud.</msg>
+<arg>COM9</arg>
+<arg>9600</arg>
+<status status="PASS" start="2025-10-19T16:18:42.119028" elapsed="2.004527"/>
+</kw>
+<kw name="Turn LED On">
+<kw name="Write Data" owner="SerialComm">
+<msg time="2025-10-19T16:18:44.127159" level="INFO">Sent: 'led_on'</msg>
+<arg>led_on</arg>
+<status status="PASS" start="2025-10-19T16:18:44.125667" elapsed="0.001731"/>
+</kw>
+<kw name="Wait For Data" owner="SerialComm">
+<msg time="2025-10-19T16:18:44.146013" level="INFO">Received: 'LED is ON'</msg>
+<msg time="2025-10-19T16:18:44.146048" level="INFO">Match found: 'LED is ON'</msg>
+<arg>LED is ON</arg>
+<status status="PASS" start="2025-10-19T16:18:44.127656" elapsed="0.018525"/>
+</kw>
+<doc>Sends 'led_on' command and waits for 'LED is ON' confirmation.</doc>
+<status status="PASS" start="2025-10-19T16:18:44.124939" elapsed="0.021346"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-19T16:18:45.147567" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-19T16:18:44.146585" elapsed="1.001240"/>
+</kw>
+<kw name="Close Serial Port" owner="SerialComm" type="TEARDOWN">
+<msg time="2025-10-19T16:18:45.150275" level="INFO">Closed serial port.</msg>
+<status status="PASS" start="2025-10-19T16:18:45.149020" elapsed="0.001468"/>
+</kw>
+<doc>Turn the LED ON via serial command.</doc>
+<timeout value="30 seconds"/>
+<status status="PASS" start="2025-10-19T16:18:42.118096" elapsed="3.032870"/>
+</test>
+<test id="s1-t2" name="Test 2 - LED Turn Off" line="24">
+<kw name="Open Serial Port" owner="SerialComm" type="SETUP">
+<msg time="2025-10-19T16:18:45.157381" level="INFO">Opened serial port COM9 at 9600 baud.</msg>
+<arg>COM9</arg>
+<arg>9600</arg>
+<status status="PASS" start="2025-10-19T16:18:45.153707" elapsed="2.004307"/>
+</kw>
+<kw name="Turn LED Off">
+<kw name="Write Data" owner="SerialComm">
+<msg time="2025-10-19T16:18:47.160682" level="INFO">Sent: 'led_off'</msg>
+<arg>led_off</arg>
+<status status="PASS" start="2025-10-19T16:18:47.159423" elapsed="0.001343"/>
+</kw>
+<kw name="Wait For Data" owner="SerialComm">
+<msg time="2025-10-19T16:18:47.180978" level="INFO">Received: 'LED is OFF'</msg>
+<msg time="2025-10-19T16:18:47.181011" level="INFO">Match found: 'LED is OFF'</msg>
+<arg>LED is OFF</arg>
+<status status="PASS" start="2025-10-19T16:18:47.160863" elapsed="0.020237"/>
+</kw>
+<doc>Sends 'led_off' command and waits for 'LED is OFF' confirmation.</doc>
+<status status="PASS" start="2025-10-19T16:18:47.158939" elapsed="0.022228"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2025-10-19T16:18:48.182448" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2025-10-19T16:18:47.181435" elapsed="1.001207"/>
+</kw>
+<kw name="Close Serial Port" owner="SerialComm" type="TEARDOWN">
+<msg time="2025-10-19T16:18:48.184606" level="INFO">Closed serial port.</msg>
+<status status="PASS" start="2025-10-19T16:18:48.183460" elapsed="0.001260"/>
+</kw>
+<doc>Turn the LED OFF via serial command.</doc>
+<timeout value="30 seconds"/>
+<status status="PASS" start="2025-10-19T16:18:45.152855" elapsed="3.032265"/>
+</test>
+<test id="s1-t3" name="Test 3 - Button Press Feedback" line="29">
+<kw name="Open Serial Port" owner="SerialComm" type="SETUP">
+<msg time="2025-10-19T16:18:48.190274" level="INFO">Opened serial port COM9 at 9600 baud.</msg>
+<arg>COM9</arg>
+<arg>9600</arg>
+<status status="PASS" start="2025-10-19T16:18:48.186909" elapsed="2.004287"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>*** Manually PRESS the button now (within 10 seconds) ***</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-10-19T16:18:50.192114" elapsed="0.001667"/>
+</kw>
+<kw name="Wait For Data" owner="SerialComm">
+<msg time="2025-10-19T16:18:50.196441" level="INFO">Received: 'button_pressed'</msg>
+<msg time="2025-10-19T16:18:50.196495" level="INFO">Match found: 'button_pressed'</msg>
+<arg>button_pressed</arg>
+<arg>timeout_s=10</arg>
+<status status="PASS" start="2025-10-19T16:18:50.194517" elapsed="0.002158"/>
+</kw>
+<kw name="Close Serial Port" owner="SerialComm" type="TEARDOWN">
+<msg time="2025-10-19T16:18:50.198630" level="INFO">Closed serial port.</msg>
+<status status="PASS" start="2025-10-19T16:18:50.197501" elapsed="0.001254"/>
+</kw>
+<doc>Verify Arduino reports button press.</doc>
+<timeout value="30 seconds"/>
+<status status="PASS" start="2025-10-19T16:18:48.186326" elapsed="2.012817"/>
+</test>
+<test id="s1-t4" name="Test 4 - Button Release Feedback" line="34">
+<kw name="Open Serial Port" owner="SerialComm" type="SETUP">
+<msg time="2025-10-19T16:18:50.204709" level="INFO">Opened serial port COM9 at 9600 baud.</msg>
+<arg>COM9</arg>
+<arg>9600</arg>
+<status status="PASS" start="2025-10-19T16:18:50.201116" elapsed="2.004236"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>*** Manually RELEASE the button now (within 10 seconds) ***</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-10-19T16:18:52.206322" elapsed="0.001590"/>
+</kw>
+<kw name="Wait For Data" owner="SerialComm">
+<msg time="2025-10-19T16:18:55.319587" level="INFO">Received: 'button_pressed'</msg>
+<msg time="2025-10-19T16:18:55.520347" level="INFO">Received: 'button_released'</msg>
+<msg time="2025-10-19T16:18:55.520415" level="INFO">Match found: 'button_released'</msg>
+<arg>button_released</arg>
+<arg>timeout_s=10</arg>
+<status status="PASS" start="2025-10-19T16:18:52.208512" elapsed="3.312132"/>
+</kw>
+<kw name="Close Serial Port" owner="SerialComm" type="TEARDOWN">
+<msg time="2025-10-19T16:18:55.522958" level="INFO">Closed serial port.</msg>
+<status status="PASS" start="2025-10-19T16:18:55.521822" elapsed="0.001263"/>
+</kw>
+<doc>Verify Arduino reports button release.</doc>
+<timeout value="30 seconds"/>
+<status status="PASS" start="2025-10-19T16:18:50.200567" elapsed="5.322894"/>
+</test>
+<status status="PASS" start="2025-10-19T16:18:42.070912" elapsed="13.454128"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Project Test" id="s1" pass="4" fail="0" skip="0">Project Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
